@@ -121,22 +121,31 @@ namespace MovingFeaturesWPFSample.Tracks
       TSLNMilitarySymbologyOptions options = new TSLNMilitarySymbologyOptions();
       options.Scale = 0.1F;
 
-      // We define the location of the MIL-STD-2525D symbols in the App.config file.
+      // We can define the location of the MIL-STD-2525D symbols in the App.config file.
       // This allows us to easily change the location of the symbols without having to recompile the application.
       var milSymLocation = System.Configuration.ConfigurationManager.AppSettings["MilSymLocation"];
 
-      if (string.IsNullOrEmpty(milSymLocation))
+      if (string.IsNullOrEmpty(milSymLocation))        
       {
-        // Handle the case where the configuration is missing or empty
-        MessageBox.Show("MIL-STD-2525D symbol location is not configured. Please update the App.config file to provide the path using the MilSymLocation key.");
+        // Handle the case where the configuration is missing or empty; default to the installed symbols.
+        milSymLocation = new MaplPathExtension(@"..\config\symbols\MILSTD_2525D").GetAbsolutePath();
       }
+      
+      if (!System.IO.Directory.Exists(milSymLocation))
+      {
+        // Handle the case where the directory does not exist
+        MessageBox.Show($"The specified military symbol directory does not exist: {milSymLocation}. Please check the path in the App.config file.");
+        return;
+      }
+
       // Attempt to load the MIL-STD-2525D symbols from the specified location.
       // Instructing the MIL-STD-2525D Military Symbology Generator to load the symbols from the specified location
       // allows the application to specify custom symbols for the tracks.
-      else if (!MilSymGenerator.loadSymbols(milSymLocation))
+      if (!MilSymGenerator.loadSymbols(milSymLocation))
       {
         // Handle the error if symbols fail to load
         MessageBox.Show($"Failed to load MIL-STD-2525D symbols from {milSymLocation}.");
+        return;
       }
 
       // Play with this number to see how it performs. This is all done on the UI thread so you will start to see performance issues around 100,000 tracks.
