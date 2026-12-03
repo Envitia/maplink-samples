@@ -12,12 +12,15 @@
     </Grid.RowDefinitions>
 
     <!-- Drawing Surface with button overlay -->
-    <Grid Grid.Row="0">
-      <ctrl:TSLNSkiaDrawingSurfaceWPFControl x:Name="MapControl" 
+    <Grid Grid.Row="0" >
+      <Border Background="Black" BorderBrush="Gray" BorderThickness="1" Margin="0">
+
+        <ctrl:TSLNSkiaDrawingSurfaceWPFControl x:Name="MapControl" 
                                           MinWidth="100"
                                           MinHeight="100"
-                                          BaseMap ="{local:MaplPathExtension '..\\Maps\\NaturalEarthBasic\\NaturalEarthBasic.map'}" 
+                                          BaseMap ="{local:MaplPathExtension '..\\Maps\\NaturalEarthRaster\\NaturalEarthRaster.map'}" 
                                           />
+      </Border>
 
       <!-- Countdown Timer Overlay -->
       <TextBlock x:Name="CountdownText"
@@ -33,9 +36,9 @@
             <StackPanel x:Name="Legend"
                  Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" >
                 <TextBlock Text="Legend: " FontWeight="Bold" Margin="3"/>
-                <TextBlock x:Name="TrackLegend" Text="Track" FontWeight="Bold" Margin="3" Foreground="DodgerBlue"/>
+                <TextBlock x:Name="TrackLegend" Text="Tracks = Military Symbols" FontWeight="Bold" Margin="3" />
                 <TextBlock Text="|" Margin="3"/>
-                <TextBlock x:Name="DDOLegend" Text="DDO" FontWeight="Bold" Margin="3" Foreground="OrangeRed"/>
+                <TextBlock x:Name="DDOLegend" Text="DDO = Orange Red" FontWeight="Bold" Margin="3" Foreground="OrangeRed"/>
              </StackPanel>
     </Grid>
 
