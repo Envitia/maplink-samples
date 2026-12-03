@@ -120,8 +120,10 @@ namespace MovingFeaturesWPFSample.ddo
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void DispatcherTimer_Tick(object sender, EventArgs e)
+        private void DispatcherTimer_Tick(object? sender, EventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(sender);
+
             var ddos = DdoDataLayer.getDDOList();
             foreach (var ddo in ddos)
             {
