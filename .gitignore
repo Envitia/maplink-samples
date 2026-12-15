@@ -1,6 +1,6 @@
 qmake.*
 .qmake*
-*.vcxproj*
+*.vcxproj.*
 moc_*.cpp
 qrc_*.cpp
 moc_*.h
