@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SimpleMapMakerCpp.vcxproj" Id="935a0b31-43b8-4d18-8b64-4860c85d7095" />
+</Solution>
